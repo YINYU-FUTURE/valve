@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">{{ '编辑客户' if customer else '新增客户' }}</h3>
+<form method="post" class="card p-3 shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">客户名称 *</label>
+    <input name="name" class="form-control" required value="{{ customer.name if customer else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">联系人</label>
+    <input name="contact_person" class="form-control" value="{{ customer.contact_person if customer else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">电话</label>
+    <input name="phone" class="form-control" value="{{ customer.phone if customer else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">邮箱</label>
+    <input name="email" class="form-control" value="{{ customer.email if customer else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">备注</label>
+    <textarea name="notes" class="form-control" rows="3">{{ customer.notes if customer else '' }}</textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">保存</button>
+</form>
+{% endblock %}
