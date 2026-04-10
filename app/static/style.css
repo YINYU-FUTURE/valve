@@ -1,0 +1,9 @@
+body { background-color: #f7f8fa; }
+.stat-card { min-height: 180px; }
+.pdf-frame {
+  width: 100%;
+  min-height: 75vh;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fff;
+}

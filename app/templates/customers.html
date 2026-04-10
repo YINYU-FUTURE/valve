@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>客户管理</h3>
+  {% if current_user.is_admin %}
+  <a class="btn btn-primary" href="{{ url_for('customer_new') }}">新增客户</a>
+  {% endif %}
+</div>
+<table class="table table-hover align-middle">
+  <thead>
+    <tr>
+      <th>ID</th><th>客户名称</th><th>联系人</th><th>电话</th><th>邮箱</th><th>备注</th><th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for c in customers %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.name }}</td>
+      <td>{{ c.contact_person or '-' }}</td>
+      <td>{{ c.phone or '-' }}</td>
+      <td>{{ c.email or '-' }}</td>
+      <td>{{ c.notes or '-' }}</td>
+      <td>
+        {% if current_user.is_admin %}
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('customer_edit', customer_id=c.id) }}">编辑</a>
+        <form method="post" action="{{ url_for('customer_delete', customer_id=c.id) }}" class="d-inline" onsubmit="return confirm('确认删除该客户？');">
+          <button class="btn btn-sm btn-outline-danger">删除</button>
+        </form>
+        {% else %}
+        <span class="text-muted">仅查看</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if not customers %}<p>暂无客户数据。</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-3">上传 PDF 资料</h3>
+<form method="post" enctype="multipart/form-data" class="card p-3 shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">资料标题</label>
+    <input type="text" name="title" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">描述</label>
+    <textarea name="description" class="form-control" rows="3"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">PDF 文件</label>
+    <input type="file" name="pdf_file" accept="application/pdf" class="form-control" required>
+  </div>
+  <button class="btn btn-primary" type="submit">确认上传</button>
+</form>
+{% endblock %}

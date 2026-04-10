@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>PDF 资料库</h3>
+  {% if current_user.is_admin %}
+  <a class="btn btn-primary" href="{{ url_for('document_upload') }}">上传资料</a>
+  {% endif %}
+</div>
+
+<table class="table table-striped align-middle">
+  <thead>
+  <tr>
+    <th>ID</th><th>标题</th><th>描述</th><th>上传时间</th><th>操作</th>
+  </tr>
+  </thead>
+  <tbody>
+  {% for doc in docs %}
+  <tr>
+    <td>{{ doc.id }}</td>
+    <td>{{ doc.title }}</td>
+    <td>{{ doc.description or '-' }}</td>
+    <td>{{ doc.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td>
+      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('document_preview', doc_id=doc.id) }}">预览</a>
+      <a class="btn btn-sm btn-outline-success" href="{{ url_for('document_download', doc_id=doc.id) }}">下载</a>
+      {% if current_user.is_admin %}
+      <form method="post" action="{{ url_for('document_delete', doc_id=doc.id) }}" class="d-inline" onsubmit="return confirm('确认删除该资料？');">
+        <button class="btn btn-sm btn-outline-danger">删除</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if not docs %}<p>暂无资料，请管理员上传。</p>{% endif %}
+{% endblock %}
